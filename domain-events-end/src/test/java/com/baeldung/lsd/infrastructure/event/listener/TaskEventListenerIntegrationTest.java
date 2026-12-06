@@ -8,6 +8,7 @@ import java.time.LocalDate;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
+import org.springframework.test.context.bean.override.mockito.MockReset;
 import org.springframework.test.context.bean.override.mockito.MockitoBean;
 
 import com.baeldung.lsd.domain.task.model.TaskUpdated;
@@ -20,7 +21,7 @@ import com.baeldung.lsd.persistence.repository.TaskRepository;
 @SpringBootTest
 class TaskEventListenerIntegrationTest {
 
-    @MockitoBean
+    @MockitoBean(reset = MockReset.BEFORE)
     private CampaignEventListeners taskEventListener;
 
     @Autowired

@@ -11,8 +11,8 @@ import java.util.Optional;
 import org.hibernate.LazyInitializationException;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.boot.test.autoconfigure.orm.jpa.DataJpaTest;
-import org.springframework.boot.test.autoconfigure.orm.jpa.TestEntityManager;
+import org.springframework.boot.data.jpa.test.autoconfigure.DataJpaTest;
+import org.springframework.boot.jpa.test.autoconfigure.TestEntityManager;
 import org.springframework.transaction.annotation.Propagation;
 import org.springframework.transaction.annotation.Transactional;
 import org.springframework.transaction.support.TransactionTemplate;
@@ -32,7 +32,7 @@ class TaskRepositoryIntegrationTest {
 
     @Autowired
     TestEntityManager entityManager;
-    
+
     @Autowired
     private TransactionTemplate transactionTemplate;
 
@@ -61,47 +61,47 @@ class TaskRepositoryIntegrationTest {
     }
 
     @Test
-    //Disable Transactions since we want to assert outside transaction
+    // Disable Transactions since we want to assert outside transaction
     @Transactional(propagation = Propagation.NOT_SUPPORTED)
     void givenEntityGraph_whenFindByNameContaining_thenReturnDefinedFields() {
-        
-        //execute within a transaction
+
+        // execute within a transaction
         List<Task> dbTasks = transactionTemplate.execute((status) -> {
             return taskRepository.findByStatus(TaskStatus.TO_DO);
         });
-        
-        dbTasks.forEach( task -> assertThat(task)
-            //check the task status is TO_DO
+
+        dbTasks.forEach(task -> assertThat(task)
+            // check the task status is TO_DO
             .returns(TaskStatus.TO_DO, from(Task::getStatus))
-            //check if campaign association is loaded eagerly
+            // check if campaign association is loaded eagerly
             .returns(task.getCampaign(), from(Task::getCampaign))
-            //check if assignee association is loaded eagerly
+            // check if assignee association is loaded eagerly
             .returns(task.getAssignee(), from(Task::getAssignee)));
     }
-    
+
     @Test
-    //Disable Transactions since we want to assert outside transaction
+    // Disable Transactions since we want to assert outside transaction
     @Transactional(propagation = Propagation.NOT_SUPPORTED)
     void givenTaskFoundByIdWithoutEGraphs_whenAccessAssociations_thenLazyException() {
-       
-       //execute within a transaction
-       Optional<Task> taskOpt = transactionTemplate.execute((status) -> {
-           //attempt to load a task with an assignee (findbyId not using entity graphs)
+
+        // execute within a transaction
+        Optional<Task> taskOpt = transactionTemplate.execute((status) -> {
+            // attempt to load a task with an assignee (findbyId not using entity graphs)
             return taskRepository.findById(4l);
         });
-        
-        //assert outside the transaction, if associations were loaded lazily 
-       taskOpt.ifPresent(task -> {
-           // assert lazy initialization exception when campaign association is accessed
-           assertThatExceptionOfType(LazyInitializationException.class).isThrownBy(() -> {
-               task.getCampaign().getName();
-           });
-           // assert lazy initialization exception when assignee association is accessed
-           assertThatExceptionOfType(LazyInitializationException.class).isThrownBy(() -> {
-               task.getAssignee().getLastName();
-           });
-       });
+
+        // assert outside the transaction, if associations were loaded lazily
+        taskOpt.ifPresent(task -> {
+            // assert lazy initialization exception when campaign association is accessed
+            assertThatExceptionOfType(LazyInitializationException.class).isThrownBy(() -> {
+                task.getCampaign().getName();
+            });
+            // assert lazy initialization exception when assignee association is accessed
+            assertThatExceptionOfType(LazyInitializationException.class).isThrownBy(() -> {
+                task.getAssignee().getLastName();
+            });
+        });
 
     }
-    
+
 }

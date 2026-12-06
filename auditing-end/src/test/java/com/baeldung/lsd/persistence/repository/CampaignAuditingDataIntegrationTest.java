@@ -32,9 +32,10 @@ class CampaignAuditingDataIntegrationTest {
     }
 
     @Test
-    void givenCampaignCreated_whenUpdate_thenLastModifiedDateUpdated() {
+    void givenCampaignCreated_whenUpdate_thenLastModifiedDateUpdated() throws InterruptedException {
         Campaign newCampaign = new Campaign("CTEST-AUD2", "Test Campaign  - Auditing Data 2", "Description for campaign CTEST-AUD2");
         newCampaign = campaignRepository.save(newCampaign);
+        Thread.sleep(50);
 
         newCampaign.setName("Test Campaign Aud 2 updated");
         AuditingData auditingData = campaignRepository.save(newCampaign)

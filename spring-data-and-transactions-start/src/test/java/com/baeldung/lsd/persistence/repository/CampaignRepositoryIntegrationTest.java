@@ -1,17 +1,21 @@
 package com.baeldung.lsd.persistence.repository;
 
-import static org.assertj.core.api.Assertions.assertThat;
-
-import java.util.Optional;
+import com.baeldung.lsd.persistence.model.Campaign;
 
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.boot.test.autoconfigure.orm.jpa.DataJpaTest;
-import org.springframework.boot.test.autoconfigure.orm.jpa.TestEntityManager;
+import org.springframework.boot.jpa.test.autoconfigure.AutoConfigureTestEntityManager;
+import org.springframework.boot.jpa.test.autoconfigure.TestEntityManager;
+import org.springframework.boot.test.context.SpringBootTest;
+import org.springframework.transaction.annotation.Transactional;
 
-import com.baeldung.lsd.persistence.model.Campaign;
+import java.util.Optional;
 
-@DataJpaTest
+import static org.assertj.core.api.Assertions.assertThat;
+
+@SpringBootTest
+@Transactional
+@AutoConfigureTestEntityManager
 class CampaignRepositoryIntegrationTest {
 
     @Autowired

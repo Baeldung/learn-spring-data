@@ -8,8 +8,8 @@ import java.util.Optional;
 import org.hibernate.LazyInitializationException;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.boot.test.autoconfigure.orm.jpa.DataJpaTest;
-import org.springframework.boot.test.autoconfigure.orm.jpa.TestEntityManager;
+import org.springframework.boot.data.jpa.test.autoconfigure.DataJpaTest;
+import org.springframework.boot.jpa.test.autoconfigure.TestEntityManager;
 import org.springframework.transaction.annotation.Propagation;
 import org.springframework.transaction.annotation.Transactional;
 import org.springframework.transaction.support.TransactionTemplate;
@@ -25,10 +25,9 @@ class CampaignRepositoryIntegrationTest {
 
     @Autowired
     private TestEntityManager entityManager;
-    
+
     @Autowired
     private TransactionTemplate transactionTemplate;
-
 
     @Test
     void givenNewCampaign_whenSave_thenSuccess() {
@@ -83,16 +82,16 @@ class CampaignRepositoryIntegrationTest {
     }
 
     @Test
-    //Disable Transactions since we want to assert outside transaction
+    // Disable Transactions since we want to assert outside transaction
     @Transactional(propagation = Propagation.NOT_SUPPORTED)
     void givenCampaigns_whenFindByNameContaining_thenAllFieldsLoad() {
-        
-        //execute within a transaction
+
+        // execute within a transaction
         Iterable<Campaign> campaigns = transactionTemplate.execute((status) -> {
             return campaignRepository.findByNameContaining("Test");
         });
-        
-        //assert outside the transaction, if associations were loaded eagerly 
+
+        // assert outside the transaction, if associations were loaded eagerly
         campaigns.forEach(campaign -> {
             assertThat(campaign)
                 // check if tasks association is loaded eagerly
@@ -102,25 +101,26 @@ class CampaignRepositoryIntegrationTest {
         });
 
     }
-    
+
     @Test
-    //Disable Transactions since we want to assert outside transaction
+    // Disable Transactions since we want to assert outside transaction
     @Transactional(propagation = Propagation.NOT_SUPPORTED)
     void givenCampaignFoundByIdWithoutEGraphs_whenAccessAssociations_thenLazyException() {
-       
-        //execute within a transaction
-       Optional<Campaign> campaignOpt = transactionTemplate.execute((status) -> {
-         //attempt to load a campaign(findbyId not using entity graphs)
+
+        // execute within a transaction
+        Optional<Campaign> campaignOpt = transactionTemplate.execute((status) -> {
+            // attempt to load a campaign(findbyId not using entity graphs)
             return campaignRepository.findById(1l);
         });
-        
-       // assert outside the transaction, if associations were loaded lazily
-       campaignOpt.ifPresent(campaign -> {
-           // assert lazy initialization exception when tasks association is accessed outside of a transaction
-           assertThatThrownBy(() -> {
-               campaign.getTasks().isEmpty();
-           }).isInstanceOf(LazyInitializationException.class);
-       });
+
+        // assert outside the transaction, if associations were loaded lazily
+        campaignOpt.ifPresent(campaign -> {
+            // assert lazy initialization exception when tasks association is accessed
+            // outside of a transaction
+            assertThatThrownBy(() -> {
+                campaign.getTasks().isEmpty();
+            }).isInstanceOf(LazyInitializationException.class);
+        });
 
     }
 
