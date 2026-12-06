@@ -11,6 +11,7 @@ import com.baeldung.lsd.persistence.projection.CampaignNative;
 import com.baeldung.lsd.persistence.projection.CampaignClass;
 
 public interface CampaignRepository extends CrudRepository<Campaign, Long> {
+
     Iterable<Campaign> findByNameContaining(String name);
 
     List<CampaignClosed> findClosedByNameContaining(String name);
@@ -20,7 +21,8 @@ public interface CampaignRepository extends CrudRepository<Campaign, Long> {
     @Query(nativeQuery = true, value = "SELECT c.id, c.name, count(t.id) AS taskCount" // @formatter:off
         + " FROM campaign c"
         + " LEFT JOIN task t ON c.id=t.campaign_id "
-        + " GROUP BY c.id") // @formatter:on
+        + " GROUP BY c.id"
+        + " ORDER BY c.id") // @formatter:on
     List<CampaignNative> getCampaignStatistics();
 
 }

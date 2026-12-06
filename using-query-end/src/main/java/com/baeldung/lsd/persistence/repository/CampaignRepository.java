@@ -17,6 +17,6 @@ public interface CampaignRepository extends CrudRepository<Campaign, Long> {
     @Query(value = "select c.name from Campaign as c where c.code='C1'")
     Optional<String> findNameByCode();
 
-    @Query(nativeQuery = true, value = "select * from campaign limit 1")
+    @Query(nativeQuery = true, value = "select * from campaign order by id limit 1")
     Campaign findSingleCampaign();
 }
