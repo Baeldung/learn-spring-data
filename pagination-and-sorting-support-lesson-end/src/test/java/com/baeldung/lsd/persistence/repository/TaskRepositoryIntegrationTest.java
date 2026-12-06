@@ -7,8 +7,8 @@ import java.util.Optional;
 
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.boot.test.autoconfigure.orm.jpa.DataJpaTest;
-import org.springframework.boot.test.autoconfigure.orm.jpa.TestEntityManager;
+import org.springframework.boot.data.jpa.test.autoconfigure.DataJpaTest;
+import org.springframework.boot.jpa.test.autoconfigure.TestEntityManager;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Pageable;
@@ -50,29 +50,30 @@ class TaskRepositoryIntegrationTest {
         assertThat(retrievedTask.get()).isEqualTo(entityManager.find(Task.class, retrievedTask.get()
             .getId()));
     }
+
     @Test
     void givenTasks_whenPaginatedPageOne_thenSuccess() {
-        
+
         Pageable tasksFirstPage = PageRequest.of(0, 2);
         Page<Task> tasksPage1 = taskRepository.findAll(tasksFirstPage);
-        
+
         assertThat(tasksPage1).isNotNull();
         assertThat(tasksPage1.getContent()).isNotNull().isNotEmpty().hasSize(2);
-        
+
     }
-    
+
     @Test
     void givenTasks_whenSortedByNameLastTask_thenSuccess() {
-        
+
         Task task4 = entityManager.find(Task.class, 4L);
 
         Sort sortTaskByName = Sort.by(Direction.ASC, "name");
         Iterable<Task> tasksSorted = taskRepository.findAll(sortTaskByName);
-        
+
         assertThat(tasksSorted).hasSize(4).endsWith(task4);
-        
+
     }
-    
+
     @Test
     void givenTasks_whenSortedByNameAndPaginatedLastPageLastTask_thenSuccess() {
 
@@ -80,10 +81,10 @@ class TaskRepositoryIntegrationTest {
 
         Pageable sortedTasksLastPage = PageRequest.of(1, 2, Sort.by(Direction.DESC, "name"));
         Page<Task> tasksPage2 = taskRepository.findAll(sortedTasksLastPage);
-        
+
         assertThat(tasksPage2).isNotNull();
         assertThat(tasksPage2.getContent()).isNotNull().isNotEmpty().hasSize(2).endsWith(task1);
-        
+
     }
-    
+
 }

@@ -21,6 +21,8 @@
        <module>pagination-lesson-end</module>
        <module>pagination-in-controllers-lesson-start</module>
        <module>pagination-in-controllers-lesson-end</module>
+       <module>customizing-pagination-in-controllers-lesson-start</module>
+       <module>customizing-pagination-in-controllers-lesson-end</module>
     </modules>
 
 </project>
