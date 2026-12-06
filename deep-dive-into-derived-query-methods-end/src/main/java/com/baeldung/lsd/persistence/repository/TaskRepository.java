@@ -19,7 +19,7 @@ public interface TaskRepository extends CrudRepository<Task, Long> {
 
     List<Task> findByDueDateAfter(LocalDate dueDate);
 
-    List<Task> findByDueDateBefore(LocalDate duaDate);
+    List<Task> findByDueDateBefore(LocalDate dueDate);
 
     List<Task> findByDueDateBeforeAndStatusEquals(LocalDate dueDate, TaskStatus status);
 

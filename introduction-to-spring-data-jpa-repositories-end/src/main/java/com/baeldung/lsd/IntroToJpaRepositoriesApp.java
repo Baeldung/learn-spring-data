@@ -36,8 +36,8 @@ public class IntroToJpaRepositoriesApp implements ApplicationRunner {
         Iterable<Campaign> allCampaigns = campaignRepository.findAll();
         LOG.info("All Campaigns:\n{}", allCampaigns);
 
-        Optional<Task> campaign1 = taskRepository.findById(1L);
-        LOG.info("Task by id 1:\n{}", campaign1);
+        Optional<Task> task1 = taskRepository.findById(1L);
+        LOG.info("Task by id 1:\n{}", task1);
 
         long noOfWorkers = workerRepository.count();
         LOG.info("Number of workers:\n{}", noOfWorkers);
