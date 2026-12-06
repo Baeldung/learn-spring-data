@@ -14,8 +14,8 @@ import java.util.stream.StreamSupport;
 
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.boot.test.autoconfigure.orm.jpa.DataJpaTest;
-import org.springframework.boot.test.autoconfigure.orm.jpa.TestEntityManager;
+import org.springframework.boot.data.jpa.test.autoconfigure.DataJpaTest;
+import org.springframework.boot.jpa.test.autoconfigure.TestEntityManager;
 
 import com.baeldung.lsd.persistence.model.Campaign;
 import com.baeldung.lsd.persistence.model.Task;
@@ -91,7 +91,8 @@ class TaskRepositoryIntegrationTest {
         Iterable<Task> dbTasks = taskRepository.findAll(tasksWithNameContaining("Task").and(tasksWithStatusEquals(TaskStatus.IN_PROGRESS)));
 
         assertThat(dbTasks).allMatch(task -> task.getName()
-            .contains("Task") && task.getStatus()
-            .equals(TaskStatus.IN_PROGRESS));
+            .contains("Task") &&
+            task.getStatus()
+                .equals(TaskStatus.IN_PROGRESS));
     }
 }
