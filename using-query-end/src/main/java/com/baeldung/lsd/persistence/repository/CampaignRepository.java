@@ -11,7 +11,7 @@ import com.baeldung.lsd.persistence.model.Campaign;
 public interface CampaignRepository extends CrudRepository<Campaign, Long> {
     Iterable<Campaign> findByNameContaining(String name);
 
-    @Query(value = "select c from Campaign as c where c.name='Campaign 3' and c.description='About Campaign 3'")
+    @Query("select c from Campaign c where c.name='Campaign 3' and c.description='About Campaign 3'")
     List<Campaign> findWithNameAndDescription();
 
     @Query(value = "select c.name from Campaign as c where c.code='C1'")
