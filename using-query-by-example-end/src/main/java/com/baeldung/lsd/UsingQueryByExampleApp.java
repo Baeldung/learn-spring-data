@@ -60,10 +60,10 @@ public class UsingQueryByExampleApp implements ApplicationRunner {
         Campaign probe = new Campaign();
         probe.setName("campaign");
 
-        ExampleMatcher matchContains = ExampleMatcher.matching()
+        ExampleMatcher matchStartsWith = ExampleMatcher.matching()
             .withMatcher("name", ExampleMatcher.GenericPropertyMatchers.startsWith()
                 .ignoreCase());
-        Example<Campaign> probeExample = Example.of(probe, matchContains);
+        Example<Campaign> probeExample = Example.of(probe, matchStartsWith);
         List<Campaign> campaigns = campaignRepository.findAll(probeExample);
 
         LOG.info("Campaign list output: {}", campaigns);
